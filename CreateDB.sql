@@ -16,7 +16,6 @@ DROP TABLE IF EXISTS students_subjects;
 DROP TABLE IF EXISTS teaching_loads;
 SET FOREIGN_KEY_CHECKS = 1;
 
-
 CREATE TABLE people (
 	person_id	INT AUTO_INCREMENT,
 	dni			CHAR(9)			NOT NULL,
@@ -129,13 +128,16 @@ ALTER TABLE subjects
 	ADD CONSTRAINT ck_subjects_rn16_course CHECK(course BETWEEN 1 AND 6),
 	ADD CONSTRAINT uq_subject_name UNIQUE (subject_name),
 	ADD CONSTRAINT uq_subject_acronym UNIQUE(acronym);
+
 ALTER TABLE groups
 	ADD CONSTRAINT ck_activity CHECK(
 		activity IN('Teoría','Laboratorio')),
 	ADD CONSTRAINT uq_groups_name UNIQUE(subject_id, group_name, academic_year),
 	ADD CONSTRAINT ck_groups_rn15_academic_year CHECK (academic_year BETWEEN 2000 AND 2100);	
+
 ALTER TABLE teaching_loads
 	ADD CONSTRAINT ck_credits CHECK (credits > 0);
+
 ALTER TABLE grades
 	ADD CONSTRAINT ck_exam_call CHECK (
 		exam_call IN('Primera','Segunda','Tercera','Extraordinaria')),
